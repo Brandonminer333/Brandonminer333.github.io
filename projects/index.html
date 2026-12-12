@@ -1,0 +1,150 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" type="image/png" href="/mu-symbol.png"><meta name="generator" content="Astro v7.4.13"><title>Projects — Brandon Miner</title><meta name="description"><meta name="author" content="Brandon Miner"><meta name="robots" content="index, follow"><style>@font-face{font-family:Instrument Serif;font-style:normal;font-display:swap;font-weight:400;src:url(/_astro/instrument-serif-latin-ext-400-normal.C2je3j2s.woff2)format("woff2"),url(/_astro/instrument-serif-latin-ext-400-normal.CFCUzsTy.woff)format("woff");unicode-range:U+100-2BA,U+2BD-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-2FF,U+304,U+308,U+329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:Instrument Serif;font-style:normal;font-display:swap;font-weight:400;src:url(/_astro/instrument-serif-latin-400-normal.DnYpCC2O.woff2)format("woff2"),url(/_astro/instrument-serif-latin-400-normal.BVbkICAY.woff)format("woff");unicode-range:U+??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+#navbar[data-astro-cid-wfbjrhwy]{z-index:100;background-color:#002d0a;justify-content:space-between;align-items:center;display:flex;position:sticky;top:0}#navbar[data-astro-cid-wfbjrhwy] a[data-astro-cid-wfbjrhwy]{color:#f2f2f2;text-align:center;padding:14px 16px;text-decoration:none}.nav-links[data-astro-cid-wfbjrhwy]{display:flex}html,body{color:#f2f2f2;background-color:#002d0a;width:100%;height:100%;margin:0;font-family:Instrument Serif,serif}
+.projects-container[data-astro-cid-3rkrlumz]{max-width:800px;margin:0 auto;padding:2rem 1.25rem 4rem}.projects-container[data-astro-cid-3rkrlumz] details[data-astro-cid-3rkrlumz]{margin:1.25rem 0}.projects-container[data-astro-cid-3rkrlumz] summary[data-astro-cid-3rkrlumz]{cursor:pointer;margin-bottom:.75rem;font-size:1.35rem}.projects-container[data-astro-cid-3rkrlumz] a{color:#f2f2f2}
+</style></head><body><div id="navbar" data-astro-cid-wfbjrhwy><a class="active" href="/" data-astro-cid-wfbjrhwy>Home</a><div class="nav-links" data-astro-cid-wfbjrhwy><a href="/projects/" data-astro-cid-wfbjrhwy>Projects</a><a href="/resume/" data-astro-cid-wfbjrhwy>Resume</a><a href="/contact/" data-astro-cid-wfbjrhwy>Contact</a><!-- <a href="/articles/">Articles</a> --> <!-- TODO: Add articles --><a href="/about/" data-astro-cid-wfbjrhwy>About</a><a href="/credits/" data-astro-cid-wfbjrhwy>Credits</a></div></div><div class="projects-container" data-astro-cid-3rkrlumz><h1 data-astro-cid-3rkrlumz>Projects</h1><details open data-astro-cid-3rkrlumz><summary data-astro-cid-3rkrlumz>Case Management System</summary><h1 id="safe-passages-case-management-system">Safe Passages Case Management System</h1>
+<h2 id="summary">Summary</h2>
+<p>HIPAA-aligned case management platform that replaces underutilized legacy Zoho workflows with a normalized client hub, audit logging, and automated data entry for Safe Passages.</p>
+<h2 id="context">Context</h2>
+<p>Safe Passages is a California nonprofit whose teams, including Community Engagement and Development (CED) and Behavioral Health and Social Work (BH &amp; SW), track clients and services through a mix of a legacy Zoho Creator app, Excel workbooks linked to Microsoft Forms, and paper folders. The legacy app stored most records as subforms nested inside a single Face Sheet, and visitor sign-in required staff to manually look up names in a spreadsheet and copy them to the bottom of the sheet, cross-checking addresses by eye.</p>
+<p>The active services on the current CMS are a clinical and non-clinical notes and client tracker for social workers in schools, and a client and service tracker for behavioral health workers involved with the Department of Domestic Violence. There are plans to introduce the CED team to the CMS via a newly built Visitor form that automatically prefills returning clients, as well as a document store to help organize clients involved with the Homelessness and Housing Incentive Program (HHIP). A further goal is to use this cross-team integrated system to compile data for Medi-Cal billing through a standardized collection of services provided by the BH &amp; SW team.</p>
+<h2 id="design-constraints">Design constraints</h2>
+<ul>
+<li><strong>Compliance:</strong> Every team and grant has its own data compliance requirements. HIPAA applies to client records, and FERPA is a consideration for school-related data. Every ePHI field needed tagging and, where the platform allows, encryption. Zoho cannot encrypt Name, Address, Radio, Dropdown, Multiselect, or Checkbox fields, so sensitive fields use encrypted single-line inputs where possible. A BAA with Zoho is confirmed.</li>
+<li><strong>Walk-in service model:</strong> CED visitors are walk-ins, so case workers need to search the full client list rather than a caseload-only view. Access is controlled through team-based permissions, per-user report filtering, and the audit trail.</li>
+<li><strong>No client-facing IDs:</strong> Clients are never given an ID number to manage, so staff identify them by name (first, last) and date of birth.</li>
+<li><strong>Maintainability after handoff:</strong> The system is built by an AmeriCorps member whose term ends in June, and a dozen or so members on participating teams rotate out each year. That drove the choice of a low-code platform (Zoho), granular Permissions combined with Roles, and a documentation-first approach.</li>
+<li><strong>Incremental rollout:</strong> Some teams are live while others are still onboarding, so the schema had to be modular, and every new grant or team had to plug into the same client hub backend without rework.</li>
+<li><strong>Non-blocking validation:</strong> Duplicate-visit and address checks surface as alerts rather than hard stops, so front-desk workflow isn’t interrupted.</li>
+</ul>
+<h2 id="ingestion-and-storage">Ingestion and storage</h2>
+<p><strong>Client hub.</strong> The Face Sheet is the single backend record for each client. All teams create or find clients through team-specific entry points (for example, a CED search page and a CED Face Sheet form) that upsert into the hub. Every other form references the client through a lookup on the Face Sheet record ID, a stable value with no PII, instead of the original name-plus-DOB formula key.</p>
+<p><strong>Subform-to-form migration.</strong> Clinical Notes, Case Notes, Grant Program, and Services and Activities were moved out of Face Sheet subforms into standalone forms. Each migration used a scheduled Deluge batch workflow that copied records in batches, skipped already-migrated rows via a Legacy_Row_ID field, and backfilled the new Client ID lookup.</p>
+<p><strong>Search and matching.</strong> Search pages (a Zoho Page with a stateless form and an HTML/Deluge snippet) check for an exact match on name and date of birth first. If none is found, they fall back to a fuzzy match that returns people matching 2 of 3 fields. This prompts staff to check spelling before creating a new record, and the selected Client ID prefills the next form.</p>
+<p><strong>Grant data.</strong> HHIP records live in a parent HHIP Client Documentation form with an award-letter subform (letter, signed copy, and receipt). Show/hide workflows collapse sections for the pre/post Herth Hope scales, required documents, and income and expense tracking. File uploads capture the paper documentation, and the only mandatory field is Client ID so records can be completed over several sessions.</p>
+<p><strong>Security and audit.</strong> Sensitive fields carry ePHI/PII/Encrypt flags. A custom audit log, split into five logs (create, update, delete, search, enrollment), captures user, timestamp, IP, form, and record ID. It flags all deletes, enrollment with no service, and cross-program enrollment.</p>
+<h2 id="future-considerations">Future Considerations</h2>
+<p><strong>Client fragmentation.</strong> One option is to fragment the Face Sheet into a team-specific client ID that links to a core user ID. This would make data privacy specific to each team, grant, or service while preserving a cross-team connection for Medi-Cal billing or any cross-team grant deliverables.</p>
+</details><details data-astro-cid-3rkrlumz><summary data-astro-cid-3rkrlumz>Expanded Learning Attendance Tracker</summary><h1 id="expanded-learning-attendance-tracker">Expanded Learning Attendance Tracker</h1>
+<h2 id="summary">Summary</h2>
+<p>Attendance tracking and reporting system for Safe Passages’ Expanded Learning (ExpL) program. It consolidates attendance data for all associated schools from Aeries into Zoho Analytics for per-school, per-demographic (grade, ethnicity, race), and overall program reporting.</p>
+<h2 id="context">Context</h2>
+<p>ExpL is a program organized by Safe Passages that provides afterschool programming to disenfranchised public schools in Alameda County, including homework help, additional classwork, social-emotional learning activities, and additional monitored recess.</p>
+<p>The data is compiled into a suite of CSV files via a Python script. These files are uploaded to a Zoho Creator app, whose forms and data are then linked to a Zoho Analytics app for querying, visualizations, and dashboard deliverables with dynamic filtering and metrics of interest.</p>
+<h2 id="design-constraints">Design constraints</h2>
+<ul>
+<li><strong>Compliance:</strong> The data is protected by FERPA. All data that reaches Zoho Creator is aggregate data with no PII on any students.</li>
+<li><strong>Data entry model:</strong> Currently, one person (the data scientist) runs the script and uploads the data to the Creator app.</li>
+<li><strong>Maintainability after handoff:</strong> Zoho was chosen as the data hub because it is low-code, widely known within the organization, and can send emails based on the data entered.</li>
+<li><strong>Rollout:</strong> All schools served are in the system, except Melrose grades 6-8, due to a delay in data access on the part of OUSD.</li>
+</ul>
+<h2 id="ingestion-and-storage">Ingestion and storage</h2>
+<p><strong>Source data.</strong> Data is sourced from Aeries, which is the system where attendance is originally entered. A Python script automates the data aggregation, notably without an API, because OUSD has been silent on whether we are even allowed to obtain access to one. The output is a directory of CSV files, which are uploaded to Zoho Creator, where batch workflows trigger data checks. Zoho Analytics syncs its data with Creator once a day at 12 AM. The script and upload are run once a week.</p>
+<p><strong>Table structure.</strong> Six tables are output on each run:</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Table</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>session_days</code></td>
+<td>Each school’s attendance per day, per program (there are sub-programs within ExpL), plus a unique ID generated from the school-date combination</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>attendance_by_grade</code></td>
+<td>Per-grade attendance breakdown for each School-Date ID</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>attendance_by_ethnicity</code></td>
+<td>Per-ethnicity/race attendance breakdown for each School-Date ID</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>race_codes</code></td>
+<td>Race code-definition value pairs for each school</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>school_day_codes</code></td>
+<td>School-day codes for each school</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>enrollment</code></td>
+<td>ExpL enrollment and absences per School-Date ID (absences count only absent students who are enrolled in the program)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Linking logic.</strong> Attendance records are tied to a school and a date through the School-Date ID. All standard per-school breakdowns and overall trends can be built from <code>session_days</code> alone. The grade, ethnicity, and enrollment tables are each joined to it on School-Date ID.</p>
+<h2 id="reporting">Reporting</h2>
+<h3 id="cross-school-comparison-reports">Cross-school comparison reports</h3>
+<ul>
+<li><strong>Attendance by school over time.</strong> A date vs. attendance chart for each school, built from <code>session_days</code>.</li>
+<li><strong>ADA by school over time.</strong> A date vs. ADA (Average Daily Attendance) chart for each school, built from <code>session_days</code> and an aggregate formula.</li>
+</ul>
+<h3 id="enrollment">Enrollment</h3>
+<p><em>Filterable by school.</em></p>
+<ul>
+<li><strong>Attendance vs. enrollment over time.</strong> A date vs. attendance chart, built by joining <code>session_days</code> and <code>enrollment</code>.</li>
+<li><strong>Attendance vs. adjusted enrollment over time.</strong> A date vs. attendance chart adjusted for enrolled students who were absent from the school day, built by joining <code>session_days</code> and <code>enrollment</code>.</li>
+</ul>
+<h3 id="ada">ADA</h3>
+<p><em>Filterable by school.</em></p>
+<ul>
+<li><strong>ADA per week.</strong> A date vs. ADA chart showing average attendance per week, built from <code>session_days</code> and an aggregate formula.</li>
+<li><strong>Fiscal year ADA.</strong> Average attendance over the fiscal year (Jan-Dec).</li>
+<li><strong>School year ADA.</strong> Average attendance over the school year (Aug-May).</li>
+</ul>
+<h3 id="demographic">Demographic</h3>
+<p><em>Filterable by school.</em></p>
+<ul>
+<li><strong>Attendance by grade over time.</strong> A date vs. attendance chart, built by joining <code>attendance_by_grade</code> with <code>session_days</code>.</li>
+<li><strong>Attendance by race over time.</strong> A date vs. attendance chart, built by joining <code>attendance_by_ethnicity</code> with <code>session_days</code> and <code>race_codes</code>.</li>
+<li><strong>Attendance by ethnicity (Hispanic or Latino).</strong> A date vs. attendance chart, built by joining <code>attendance_by_ethnicity</code> with <code>session_days</code>.</li>
+</ul>
+<h2 id="future-considerations">Future Considerations</h2>
+<p>ADA is the metric given the most weight within the organization and by OUSD. It is valid, but it does not account for the size of a school’s population, which makes it a poor basis for comparing schools to each other or to a standard threshold. A future goal is to raise this comparison problem with management to see whether a proportional ADA would be of interest.</p>
+</details><details data-astro-cid-3rkrlumz><summary data-astro-cid-3rkrlumz>Body-Worn Camera Traffic Stop Auditor</summary><h1 id="body-worn-camera-traffic-stop-auditor">Body-worn Camera Traffic Stop Auditor</h1>
+<h2 id="summary">Summary</h2>
+<p>ML pipeline that transcribes and screens body-worn camera footage to help an independent auditor prioritize traffic stops for review under a civil rights settlement. One of three developers; designed the architecture and model stack and built the orchestration, database layer, and classifier suite. Stack: Python, Ray, MySQL, pyannote, faster-whisper, BART-MNLI, Flan-T5, MLflow. Status: prototype, evaluated on an attorney-labeled golden dataset</p>
+<h2 id="context">Context</h2>
+<p>In 2022, the ACLU of NorCal, Asian Law Caucus, and Covington &amp; Burling LLP filed <em>Mathis v. County of Siskiyou</em>, a civil rights class action alleging discriminatory racial profiling in traffic stops, among other claims (<a href="https://www.aclunorcal.org/press-releases/page/">case page</a>). On December 29, 2025, the county approved a partial settlement instituting sweeping traffic stop reforms, including retraining all patrol officers on what they can and cannot do during a stop.</p>
+<p>Training is only half the battle. The settlement also provides for an impartial auditor who reviews body-worn camera (BWC) footage, but there are roughly 300 stops a month. At about 10 minutes each, reviewing everything takes around 50 hours per month, and reviewer fatigue risks missed violations. The solution is a system that helps point the auditor toward the stops most likely to need a closer look.</p>
+<h2 id="design-constraints">Design constraints</h2>
+<ul>
+<li><strong>Privacy:</strong> The footage is uncensored and contains PII (names, faces, IDs), so processing is restricted to a private GPU server, as required by the governing data terms.</li>
+<li><strong>No training data or budget:</strong> We had no time or money to hand-transcribe data, so we used pre-trained models and began building an attorney-labeled Golden Dataset for evaluation.</li>
+<li><strong>Triage, not judgment:</strong> The system never decides compliance. It ranks videos by the number of potential violations flagged, optimizing for <strong>recall over precision</strong>: cast a wide net and let a human catch the false positives.</li>
+</ul>
+<h2 id="ingestion-and-storage">Ingestion and storage</h2>
+<p>Every two months, the county provides a protected link to roughly 24GB of BWC footage (the initial drop was a large historical backlog). Zips are extracted into a datalake-style folder structure. MySQL, already installed on the server, stores metadata (datetime, officer, file path). Videos are referenced by path rather than stored in the database, since each video is read once for audio extraction and afterward only streamed. A lightweight web app lets attorneys and developers stream individual videos without downloading the full footage. Ray orchestrates the pipeline as a DAG of parallel jobs.</p>
+<h2 id="transcription">Transcription</h2>
+<p>Audio is extracted with FFmpeg, then diarized (Pyannote 3.1) and transcribed (Whisper large-v3) in parallel. The outputs are merged into a speaker-attributed, timestamped transcript, and a separate decoder identifies which speaker is the officer. This stage was both the runtime bottleneck and the main accuracy risk: driver audio is much noisier than officer audio, and Whisper can loop on noisy segments, repeating the last phrase.</p>
+<h2 id="classification">Classification</h2>
+<p>Two zero-shot models handle the audit checks, with no fine-tuning because we lacked labeled data: BART-MNLI classifies transcript content against each settlement requirement, and Flan-T5-large extracts details such as the stated stop reason. Some checks are two-stage (extract the stop reason, then classify it). English proficiency is inferred from proxies: the officer repeating themselves, broken English, and detected non-English words.</p>
+<h2 id="experiment-tracking">Experiment tracking</h2>
+<p>We tracked experiments in MLflow. One experiment compared four ways of rendering a transcript for the models (plain text, speaker-prefixed lines, officer-only utterances, and a “storybook” style: <code>speaker_X said, "..."</code>), scored against the attorney golden dataset. Officer-only utterances performed best, roughly 10% better than the worst rendering. The gap is small and the golden dataset is small, so I’d treat it as directional and revisit it as the transcription pipeline improves.</p>
+<h2 id="results">Results</h2>
+<p>On the Golden Dataset (~120 attorney-labeled videos and counting), adding denoising and diarization improved average accuracy across the measurable requirements by 13.5% relative to a ~50% baseline. Performance varied sharply by check:</p>
+<ul>
+<li><strong>Stop boundaries:</strong> Detecting the start and end of a stop from greetings and goodbyes was reliable. we could accurately dicern that the officer turned on their bodycam and left it on for the whole duration</li>
+<li><strong>Stop reason:</strong> Started weak and improved once we classified on all the text rather than the extracted reasone for the stop (A target we care about, but needed improvement).</li>
+<li><strong>English proficiency:</strong> Stayed poor. It’s the most subjective label, it’s inferred from a transcript, and driver audio is the noisiest in the footage.</li>
+</ul>
+<p>The auditor can use the ranking directly through a web-app login, or ACLU attorneys can review the results and recommend videos to the auditor. If ~80% of ~300 monthly stops are compliant, a reliable ranker could save roughly 40 hours per month (a projection, not a measured result).</p>
+<h2 id="my-role">My role</h2>
+<p>I was one of three developers, building from scratch from November 2025 to a promising prototype by June 2026. I worked 16 hours per week while I was in my Master’s program I chose the architecture and models and wrote the database query logic, the Ray DAG, and the classifier suite.</p>
+<h2 id="what-id-do-differently">What I’d do differently</h2>
+<ul>
+<li><strong>Label data sooner.</strong> The biggest bottleneck wasn’t modeling, it was trustworthy evaluation data. I’d have prioritized the Golden Dataset from the start and built labeling into the web app itself, so attorneys could watch a video and mark each settlement requirement without leaving the tool.</li>
+<li><strong>Fine-tune instead of using pre-trained classifiers as-is.</strong> Having no training data was the right constraint for a first prototype, but once the Golden Dataset grows, part of it should become a fine-tuning split.</li>
+<li><strong>Fix transcription first.</strong> Most downstream weaknesses traced back to Whisper on noisy driver audio, and the team was already looking to replace it.</li>
+<li><strong>Design the ETL backward from its output.</strong> The county’s file structure and formats changed month to month until they finally stabilized, and I spent a lot of time on ingestion code that got refactored. Next time I’d define the output schema first, keep ingestion thin and swappable, and put effort into the stages that don’t depend on the county’s format.</li>
+</ul>
+</details></div></body></html>
